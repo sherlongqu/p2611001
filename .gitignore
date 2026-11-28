@@ -1,0 +1,54 @@
+# local toolchain / caches
+.tools/
+.bootstrap/
+.drag-test-id
+node_modules/
+web/node_modules/
+web/dist/
+
+# build outputs
+mytodo-api-bin
+bin/
+.secrets/
+deploy/tls/
+deploy/.env.production
+mytodo-api/mytodo-api
+*.test
+*.tsbuildinfo
+mytodo-api/import-vikunja
+
+# runtime data
+mytodo-api/storage/*.db
+mytodo-api/storage/*.db-shm
+mytodo-api/storage/*.db-wal
+mytodo-api/storage/attachments/*
+mytodo-api/storage/attachments-prod/
+mytodo-api/storage/production.db*
+mytodo-api/storage/backup/
+mytodo-api/storage/test-*
+!mytodo-api/storage/attachments/.gitkeep
+
+# screenshots generated during QA
+screenshots/debug-*
+screenshots/crop_*
+screenshots/after-*
+screenshots/home.png
+screenshots/home2.png
+screenshots/home3.png
+screenshots/detail.png
+screenshots/detail-rich.png
+screenshots/due-menu.png
+screenshots/search.png
+screenshots/search2.png
+screenshots/new-list.png
+screenshots/planned.png
+screenshots/all.png
+screenshots/drag.png
+screenshots/group-drag.png
+screenshots/laptop.png
+screenshots/tablet.png
+screenshots/mobile.png
+screenshots/mobile-menu.png
+screenshots/mobile-detail.png
+screenshots/ui-final.png
+screenshots/debug-detail.png

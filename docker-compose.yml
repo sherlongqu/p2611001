@@ -1,0 +1,43 @@
+services:
+  api:
+    build:
+      context: ./mytodo-api
+    restart: unless-stopped
+    environment:
+      PORT: "8080"
+      DB_PATH: /data/data.db
+      UPLOAD_DIR: /data/attachments
+      API_TOKEN: ${API_TOKEN:-}
+      AUTH_USERNAME: ${AUTH_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SESSION_TTL_HOURS: ${SESSION_TTL_HOURS:-168}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      BIND_ADDR: 0.0.0.0
+      CORS_ALLOW_ORIGIN: ${CORS_ALLOW_ORIGIN:-*}
+      TRUSTED_PROXIES: 127.0.0.1,::1
+      SEED_DEMO: ${SEED_DEMO:-true}
+      TZ: ${TZ:-Asia/Shanghai}
+      NOTIFY_WEBHOOK_URL: ${NOTIFY_WEBHOOK_URL:-}
+    volumes:
+      - mytodo_data:/data
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  web:
+    build:
+      context: ./web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-3000}:80"
+
+volumes:
+  mytodo_data:

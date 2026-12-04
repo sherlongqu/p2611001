@@ -1049,3 +1049,90 @@ a { color: inherit; }
   border-color: rgba(214, 169, 95, 0.3);
   color: var(--amber);
 }
+
+/* ── Dark theme contrast fixes ─────────────────────────── */
+[data-theme="dark"] .button--primary {
+  background: var(--accent);
+  color: #21130e;
+}
+[data-theme="dark"] .button--primary:hover {
+  background: var(--accent-deep);
+  color: #1a0f0b;
+}
+[data-theme="dark"] .state-advance {
+  background: var(--green-soft);
+  color: #a9d9c1;
+}
+[data-theme="dark"] .state-advance:hover {
+  background: #28463a;
+  color: #d8f1e3;
+}
+[data-theme="dark"] .subtask-check {
+  border-color: var(--line-strong);
+  color: transparent;
+}
+[data-theme="dark"] .subtask-check:hover {
+  border-color: var(--green);
+  color: rgba(121, 185, 154, 0.55);
+}
+[data-theme="dark"] .subtask.is-done .subtask-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #102018;
+}
+[data-theme="dark"] .subtask-progress {
+  background: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .detail-row__icon--repeat {
+  background: rgba(173, 139, 211, 0.14);
+  color: #c7a8e8;
+}
+[data-theme="dark"] .detail-row__icon--bell {
+  color: var(--amber);
+}
+[data-theme="dark"] .timeline-dot {
+  background: #5d665b;
+}
+[data-theme="dark"] .stage-check__track {
+  stroke: rgba(232, 241, 227, 0.22);
+}
+[data-theme="dark"] .state-node__dot {
+  background: #5d665b;
+  box-shadow: 0 0 0 1px rgba(232, 241, 227, 0.12);
+}
+[data-theme="dark"] .empty-card--back { background: #20271f; }
+[data-theme="dark"] .empty-card--mid { background: #252d24; }
+[data-theme="dark"] .gm-role--folder { color: #d2ac62; }
+[data-theme="dark"] .gm-role--state { color: #9cafea; }
+[data-theme="dark"] .gm-role--completed { color: #8bcaae; }
+[data-theme="dark"] .gm-actions button.is-danger:hover,
+[data-theme="dark"] .workflow-controls button.danger:hover,
+[data-theme="dark"] .preview-actions button:last-child:hover {
+  background: rgba(180, 82, 59, 0.16);
+  color: #e99a86;
+}
+
+[data-theme="dark"] .modal-card { border-color: var(--line-strong); }
+[data-theme="dark"] .meta-state { color: #a6b3d9; }
+[data-theme="dark"] .meta-due { color: #a3a596; }
+[data-theme="dark"] .meta-due.is-overdue { color: #e08a72; }
+[data-theme="dark"] .popover-danger:hover {
+  background: rgba(180, 82, 59, 0.16) !important;
+  color: #e99a86 !important;
+}
+[data-theme="dark"] .preview-status--error { color: #e99a86; }
+[data-theme="dark"] .task-action.is-on { color: var(--amber); }
+[data-theme="dark"] .button--primary:disabled {
+  background: rgba(226, 123, 92, 0.28);
+  color: rgba(238, 241, 232, 0.58);
+}
+
+[data-theme="dark"] .user-menu__logout,
+[data-theme="dark"] .popover-danger,
+[data-theme="dark"] .context-menu button.danger {
+  color: #e99a86;
+}
+[data-theme="dark"] .section-title--overdue,
+[data-theme="dark"] .detail-row__value.is-overdue {
+  color: #e08a72;
+}
